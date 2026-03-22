@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Douglas Chiropractic — Dr. Michael Douglas</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1628;
+    --navy-mid: #142038;
+    --navy-light: #1E3050;
+    --white: #FFFFFF;
+    --off-white: #F2F4F7;
+    --red: #E8292A;
+    --red-dim: rgba(232,41,42,0.12);
+    --red-border: rgba(232,41,42,0.3);
+    --gold: #F5C842;
+    --grey-text: #8A9AB5;
+    --border: rgba(255,255,255,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--navy-mid);
+    border-bottom: 2px solid var(--red);
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: 64px;
+  }
+
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 0.08em;
+    color: var(--white);
+  }
+
+  .logo-text span { color: var(--red); }
+
+  nav {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey-text);
+    text-decoration: none;
+    border-left: 1px solid var(--border);
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+
+  nav a:hover {
+    background: rgba(232,41,42,0.1);
+    color: var(--white);
+  }
+
+  .nav-cta {
+    background: var(--red) !important;
+    color: var(--white) !important;
+    font-weight: 600 !important;
+  }
+
+  .nav-cta:hover { background: #c41f20 !important; }
+
+  /* HERO */
+  .hero {
+    background: var(--navy-mid);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: 'OLYMPIC';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg) translateX(50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 140px;
+    color: rgba(255,255,255,0.02);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 80px 60px;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-dim);
+    border: 1px solid var(--red-border);
+    padding: 6px 16px;
+    margin-bottom: 24px;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+  }
+
+  .pill-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .name { display: block; color: var(--red); }
+
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--grey-text);
+    max-width: 520px;
+    margin-bottom: 44px;
+    font-weight: 300;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--white);
+    font-weight: 500;
+  }
+
+  .badge-icon { font-size: 16px; }
+
+  /* STATS PANEL */
+  .stats-panel {
+    background: var(--navy-light);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--gold);
+    padding: 36px;
+  }
+
+  .stats-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-row:last-child { border: none; }
+
+  .stat-label-text {
+    font-size: 12px;
+    color: var(--grey-text);
+    letter-spacing: 0.05em;
+    font-weight: 400;
+  }
+
+  .stat-val-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    color: var(--white);
+    letter-spacing: 0.05em;
+  }
+
+  .stat-val-text.highlight { color: var(--gold); }
+
+  /* SECTION */
+  .section {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 72px 60px;
+  }
+
+  .section-label-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .section-num-box {
+    background: var(--red);
+    padding: 4px 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+  }
+
+  .section-h {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    letter-spacing: 0.05em;
+    color: var(--white);
+  }
+
+  /* ACCORDION */
+  .accordion { display: flex; flex-direction: column; gap: 2px; }
+
+  .acc-item {
+    background: var(--navy-mid);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+
+  .acc-item:hover { border-color: rgba(232,41,42,0.4); }
+  .acc-item.open { border-color: var(--red); border-top: 2px solid var(--red); }
+
+  .acc-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 22px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: left;
+  }
+
+  .acc-btn-l { display: flex; align-items: center; gap: 16px; }
+
+  .acc-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--red);
+    min-width: 28px;
+    letter-spacing: 0.05em;
+  }
+
+  .acc-t {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: -0.01em;
+  }
+
+  .acc-chip {
+    font-size: 10px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    color: var(--grey-text);
+    padding: 3px 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .acc-item.open .acc-chip {
+    background: var(--red-dim);
+    border-color: var(--red-border);
+    color: var(--red);
+  }
+
+  .acc-arrow {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--grey-text);
+    font-size: 22px;
+    font-weight: 300;
+    transition: all 0.3s;
+  }
+
+  .acc-item.open .acc-arrow {
+    border-color: var(--red);
+    color: var(--red);
+    transform: rotate(45deg);
+  }
+
+  .acc-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  .acc-item.open .acc-body { max-height: 8000px; }
+
+  .acc-inner {
+    padding: 0 28px 36px 72px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* HEADLINE */
+  .hl-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  .hl-card {
+    padding: 24px;
+    border: 1px solid;
+  }
+
+  .hl-card.old {
+    border-color: var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+
+  .hl-card.new {
+    border-color: var(--red-border);
+    background: var(--red-dim);
+    border-left: 3px solid var(--red);
+  }
+
+  .hl-tag {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .hl-card.old .hl-tag { color: var(--grey-text); }
+  .hl-card.new .hl-tag { color: var(--red); }
+
+  .hl-headline {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .hl-card.old .hl-headline { color: var(--grey-text); }
+  .hl-card.new .hl-headline { color: var(--white); }
+
+  .why-callout {
+    background: rgba(245,200,66,0.08);
+    border: 1px solid rgba(245,200,66,0.25);
+    border-left: 3px solid var(--gold);
+    padding: 24px 28px;
+    margin-top: 8px;
+  }
+
+  .why-callout-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .why-callout-text {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--grey-text);
+    font-weight: 300;
+  }
+
+  /* VSL */
+  .vsl-body {
+    padding-top: 28px;
+    columns: 2;
+    column-gap: 48px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--grey-text);
+    font-weight: 300;
+  }
+
+  .vsl-body p { margin-bottom: 14px; }
+
+  /* EMAIL TABS */
+  .etabs {
+    display: flex;
+    gap: 2px;
+    margin: 28px 0 0;
+    flex-wrap: wrap;
+  }
+
+  .etab {
+    padding: 11px 20px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey-text);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .etab:hover { color: var(--white); background: rgba(255,255,255,0.08); }
+
+  .etab.active {
+    background: var(--red);
+    color: var(--white);
+    border-color: var(--red);
+  }
+
+  .epanel {
+    display: none;
+    border: 1px solid var(--border);
+    border-top: 1px solid var(--red);
+    padding: 28px;
+    background: rgba(255,255,255,0.02);
+  }
+
+  .epanel.active { display: block; }
+
+  .emeta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .emeta-box {
+    background: var(--navy-light);
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+  }
+
+  .emeta-k {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .emeta-v {
+    font-size: 13px;
+    color: var(--white);
+    line-height: 1.4;
+    font-weight: 300;
+  }
+
+  .sub-list { list-style: none; margin: 12px 0 20px; }
+  .sub-list li {
+    padding: 8px 0;
+    font-size: 13px;
+    color: var(--off-white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: 300;
+  }
+  .sub-list li::before {
+    content: '▶';
+    color: var(--red);
+    font-size: 8px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+  .sub-list li:last-child { border: none; }
+
+  .email-copy {
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--grey-text);
+    font-weight: 300;
+  }
+
+  .email-copy p { margin-bottom: 14px; }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--red), transparent);
+    max-width: 1400px;
+    margin: 0 auto;
+    opacity: 0.4;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-mid);
+    border-top: 2px solid var(--red);
+    padding: 36px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left { display: flex; align-items: center; gap: 12px; }
+
+  .footer-logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-logo-text span { color: var(--red); }
+
+  .footer-right {
+    font-size: 12px;
+    color: var(--grey-text);
+    font-weight: 300;
+  }
+
+  /* VIDEO SECTION */
+  .video-section {
+    background: var(--navy-mid);
+    border-top: 2px solid var(--red);
+    border-bottom: 2px solid var(--red);
+    padding: 0;
+  }
+
+  .skip-banner {
+    background: var(--red);
+    text-align: center;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    animation: flashBorder 1.8s ease-in-out infinite;
+  }
+
+  @keyframes flashBorder {
+    0%, 100% { background: var(--red); }
+    50% { background: #c41f20; }
+  }
+
+  .skip-icon {
+    font-size: 22px;
+    animation: shake 1.2s ease-in-out infinite;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-12deg); }
+    40% { transform: rotate(12deg); }
+    60% { transform: rotate(-8deg); }
+    80% { transform: rotate(8deg); }
+  }
+
+  .skip-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 3.5vw, 40px);
+    letter-spacing: 0.12em;
+    color: var(--white);
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
+  .video-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 60px 56px;
+  }
+
+  .video-sub {
+    text-align: center;
+    font-size: 13px;
+    color: var(--grey-text);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .video-sub span { color: var(--red); }
+
+  .video-embed-wrap {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border: 2px solid var(--red);
+    box-shadow: 0 0 40px rgba(232,41,42,0.25), 0 0 80px rgba(232,41,42,0.1);
+  }
+
+  .video-embed-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  .video-note {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--grey-text);
+    font-weight: 300;
+  }
+
+  .video-note strong { color: var(--gold); }
+
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(32px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-pill { animation: heroIn 0.5s ease both; }
+  .hero h1 { animation: heroIn 0.5s 0.1s ease both; }
+  .hero-sub { animation: heroIn 0.5s 0.2s ease both; }
+  .hero-badges { animation: heroIn 0.5s 0.3s ease both; }
+
+  @media (max-width: 900px) {
+    header { padding: 0 20px; }
+    nav a { padding: 0 12px; font-size: 11px; }
+    .hero-inner { grid-template-columns: 1fr; padding: 48px 24px; gap: 40px; }
+    .section { padding: 60px 24px; }
+    .hl-pair { grid-template-columns: 1fr; }
+    .vsl-body { columns: 1; }
+    .acc-inner { padding-left: 28px; }
+    footer { flex-direction: column; gap: 12px; padding: 24px; }
+    .video-container { padding: 32px 24px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">⚕</div>
+    <div class="logo-text">Douglas <span>Chiropractic</span></div>
+  </div>
+  <nav>
+    <a href="#headline">Headline</a>
+    <a href="#vsl">VSL</a>
+    <a href="#emails">Emails</a>
+    <a href="#" class="nav-cta">Book Consult</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-pill">
+        <div class="pill-dot"></div>
+        South Florida · Cold Traffic Funnel
+      </div>
+      <h1>Dr. Michael Douglas<span class="name">Douglas Chiropractic</span></h1>
+      <p class="hero-sub">Complete cold traffic marketing funnel for South Florida's most decorated chiropractor. Olympic team physician to Usain Bolt. 40 years of practice. Certified in Chiropractic Neurology. Two locations in Lauderhill and Miramar.</p>
+      <div class="hero-badges">
+        <div class="badge"><span class="badge-icon">🏅</span> Jamaican Olympic Team Chiropractor</div>
+        <div class="badge"><span class="badge-icon">🧠</span> Certified in Chiropractic Neurology</div>
+        <div class="badge"><span class="badge-icon">📍</span> Lauderhill & Miramar</div>
+      </div>
+    </div>
+    <div class="stats-panel">
+      <div class="stats-title">// CAREER CREDENTIALS</div>
+      <div class="stat-row">
+        <span class="stat-label-text">Doctorate from Texas Chiropractic College</span>
+        <span class="stat-val-text highlight">1985</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label-text">Olympic Team Chiropractor Since</span>
+        <span class="stat-val-text highlight">1996</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label-text">Years in South Florida Practice</span>
+        <span class="stat-val-text">40+</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label-text">Notable Athletes Treated</span>
+        <span class="stat-val-text">Usain Bolt</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label-text">Additional Certification</span>
+        <span class="stat-val-text">Neuro + MUA</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO SECTION -->
+<div class="video-section">
+  <div class="skip-banner">
+    <span class="skip-icon">⚠️</span>
+    <span class="skip-text">DO NOT SKIP THIS VIDEO</span>
+    <span class="skip-icon">⚠️</span>
+  </div>
+  <div class="video-container">
+
+    <div class="video-embed-wrap">
+      <iframe src="https://www.loom.com/embed/adffc042b5ee4bcaa67007ae222239c9" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"></iframe>
+    </div>
+    <div class="video-note">Olympic Team Chiropractor since 1996 · <strong>Treated Usain Bolt</strong> · Serving South Florida since 1985</div>
+  </div>
+</div>
+
+<div class="section-divider"></div>
+
+<!-- HEADLINE -->
+<section class="section" id="headline">
+  <div class="section-label-row">
+    <div class="section-num-box">01</div>
+    <div class="section-h">Headline Analysis</div>
+  </div>
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggle(this)">
+        <div class="acc-btn-l">
+          <span class="acc-n">01</span>
+          <span class="acc-t">Headline Analysis & Rewrite</span>
+          <span class="acc-chip">Cold Traffic</span>
+        </div>
+        <div class="acc-arrow">+</div>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="hl-pair">
+            <div class="hl-card old">
+              <div class="hl-tag">Current Headline</div>
+              <div class="hl-headline">"Miramar Chiropractor, Pain Management Doctor — Lauderhill Florida"</div>
+            </div>
+            <div class="hl-card new">
+              <div class="hl-tag">Improved Headline</div>
+              <div class="hl-headline">"South Florida's Chiropractor to Olympians — The Same Techniques Used on Usain Bolt, Now Available for You in Lauderhill and Miramar."</div>
+            </div>
+          </div>
+          <div class="why-callout">
+            <div class="why-callout-label">Why It Converts Higher</div>
+            <div class="why-callout-text">The original is a bare-bones local SEO tag with zero emotional pull or differentiation. Dr. Douglas has one of the most extraordinary credentials available to any chiropractor anywhere: he has been the official chiropractor to the Jamaican Olympic Team since 1996 and personally treated Usain Bolt. Cold traffic doesn't know this — and once they do, the decision practically makes itself. The improved headline leverages that proof point directly, bridges it to the local patient ("now available for you"), and names both locations. It converts because it answers "why should I choose this clinic over every other one in South Florida?" in one sentence.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- VSL -->
+<section class="section" id="vsl">
+  <div class="section-label-row">
+    <div class="section-num-box">02</div>
+    <div class="section-h">VSL Script</div>
+  </div>
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggle(this)">
+        <div class="acc-btn-l">
+          <span class="acc-n">02</span>
+          <span class="acc-t">Video Sales Letter Script</span>
+          <span class="acc-chip">~6 min · ~1,320 words</span>
+        </div>
+        <div class="acc-arrow">+</div>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="vsl-body">
+            <p>Here's something most chiropractors in South Florida won't be able to say.</p>
+            <p>I've treated Usain Bolt.</p>
+            <p>The fastest human being who has ever lived. Multiple Olympic gold medals. Multiple world records. At his peak, his body was the most precisely maintained athletic instrument on earth. And I was responsible for keeping it that way.</p>
+            <p>My name is Dr. Michael Douglas. I'm the founder of Douglas Chiropractic, with clinics in Lauderhill and Miramar. I've been the official chiropractor to the Jamaican Olympic Team since 1996 — attending multiple Olympic Games and international world championships. Usain Bolt, Asafa Powell, Veronica Campbell, Shelly-Ann Fraser — some of the greatest track athletes the world has ever seen.</p>
+            <p>I want to explain what that background means for you as a patient — because it's not just a credential on the wall.</p>
+            <p>Elite athletic chiropractic is a completely different level of practice from standard clinical work. The margin for error is zero. A world-class sprinter cannot afford to have a misalignment that costs them a tenth of a second. A problem that would be a minor discomfort for a regular person is a career-threatening issue for an Olympian.</p>
+            <p>That standard of precision — the diagnostic rigor, the technical skill, the treatment protocols developed through years of maintaining elite athletic bodies under maximum stress — is what I bring to every patient who walks through the door of Douglas Chiropractic.</p>
+            <p>Whether you're recovering from a car accident, managing chronic back or neck pain, rehabilitating a sports injury, or simply wanting to feel and function better than you currently do — you're receiving care developed and refined at the Olympic level.</p>
+            <p>Douglas Chiropractic has been serving South Florida since 1985. That's four decades of treating thousands of patients — from injured professionals and everyday people to world-class athletes. I'm certified in Chiropractic Neurology and certified in Manipulation Under Anesthesia. I hold the Honorable Knight Award for Outstanding Clinical Proficiency from Texas Chiropractic College.</p>
+            <p>Our approach combines sports injury rehabilitation with traditional chiropractic care in a way that's genuinely different from what most clinics offer. We treat the problem aggressively — getting you better faster, getting you back to your life faster — while the care itself is warm, personal, and attentive.</p>
+            <p>One patient described it this way: "By far the best chiropractor in the area. He has significantly improved my life. Beyond the health benefits — the experience of working with him was actually enjoyable."</p>
+            <p>That's what four decades of practice and the precision of Olympic-level care produces.</p>
+            <p>Two locations in South Florida — Lauderhill and Miramar. Accepting new patients. If you've been dealing with pain that hasn't been properly addressed, or if you want the kind of chiropractic care that was good enough for the world's greatest athletes — book a consultation.</p>
+            <p>Click below.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- EMAILS -->
+<section class="section" id="emails">
+  <div class="section-label-row">
+    <div class="section-num-box">03</div>
+    <div class="section-h">5-Email Opt-In Sequence</div>
+  </div>
+  <div class="accordion">
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggle(this)">
+        <div class="acc-btn-l">
+          <span class="acc-n">03</span>
+          <span class="acc-t">Complete Email Sequence</span>
+          <span class="acc-chip">5 Emails · Full Arc</span>
+        </div>
+        <div class="acc-arrow">+</div>
+      </button>
+      <div class="acc-body">
+        <div class="acc-inner">
+          <div class="etabs">
+            <button class="etab active" onclick="swE(this,'d1')">Email 1</button>
+            <button class="etab" onclick="swE(this,'d2')">Email 2</button>
+            <button class="etab" onclick="swE(this,'d3')">Email 3</button>
+            <button class="etab" onclick="swE(this,'d4')">Email 4</button>
+            <button class="etab" onclick="swE(this,'d5')">Email 5</button>
+          </div>
+
+          <div class="epanel active" id="d1">
+            <div class="emeta-grid">
+              <div class="emeta-box"><div class="emeta-k">Arc</div><div class="emeta-v">Reengagement Bridge</div></div>
+              <div class="emeta-box"><div class="emeta-k">Send Time</div><div class="emeta-v">Immediately after opt-in</div></div>
+              <div class="emeta-box"><div class="emeta-k">Preview Text</div><div class="emeta-v">"Olympic-level chiropractic isn't just a credential. Here's what it actually produces."</div></div>
+            </div>
+            <div class="emeta-k" style="margin-bottom:8px;">Subject Lines</div>
+            <ul class="sub-list">
+              <li>"What treating Usain Bolt changes about how I treat every patient"</li>
+              <li>"Something from the video worth following up on"</li>
+              <li>"A note from Dr. Douglas"</li>
+            </ul>
+            <div class="email-copy">
+              <p>Thanks for watching.</p>
+              <p>I want to follow up on the Olympic background — because I think it's relevant to your care in a specific way.</p>
+              <p>Treating world-class athletes at the Olympic level changes your standard permanently. When Usain Bolt's body is in your hands, there is no acceptable margin of error. Every diagnosis has to be precise. Every treatment decision has to be correct. Every technique has to produce the result it's supposed to produce — reliably, immediately, under pressure.</p>
+              <p>That standard doesn't switch off when the athlete goes home and the next patient is a South Florida resident managing a herniated disc from years of desk work.</p>
+              <p>The diagnostic precision, the treatment protocols, the commitment to actually solving the problem rather than managing it — those stay consistent.</p>
+              <p>At Douglas Chiropractic, every patient receives care developed at the Olympic level. Because that's the only standard I know how to operate at.</p>
+              <p><strong>Dr. Douglas</strong><br>Douglas Chiropractic — Lauderhill & Miramar</p>
+            </div>
+          </div>
+
+          <div class="epanel" id="d2">
+            <div class="emeta-grid">
+              <div class="emeta-box"><div class="emeta-k">Arc</div><div class="emeta-v">Paradigm Expansion</div></div>
+              <div class="emeta-box"><div class="emeta-k">Send Time</div><div class="emeta-v">24-36 hours after Email 1</div></div>
+              <div class="emeta-box"><div class="emeta-k">Preview Text</div><div class="emeta-v">"Aggressive doesn't mean rough. It means precise, targeted, and fast."</div></div>
+            </div>
+            <div class="emeta-k" style="margin-bottom:8px;">Subject Lines</div>
+            <ul class="sub-list">
+              <li>"Why sports rehabilitation and traditional chiropractic work better together"</li>
+              <li>"The aggressive rehabilitation approach — and what it means for how fast you recover"</li>
+              <li>"What 'getting back to your life' actually looks like with the right care"</li>
+            </ul>
+            <div class="email-copy">
+              <p>Here's something about how Douglas Chiropractic approaches treatment that I think is worth understanding.</p>
+              <p>We combine sports injury rehabilitation techniques with traditional chiropractic care. That's not a standard pairing in most clinics — and the combination matters.</p>
+              <p>Sports rehabilitation is built for speed. Athletes can't afford months of slow, passive recovery. The protocols are designed to get the body functioning correctly as fast as safely possible, using aggressive but precise intervention.</p>
+              <p>Traditional chiropractic care addresses the structural and neurological root causes — the misalignments, the nerve pressure, the biomechanical issues that create pain and limit function.</p>
+              <p>Together, they produce recovery that's both faster and more thorough than either approach alone.</p>
+              <p>One patient put it simply after coming in with chronic back pain: "After a week of treatments, it is completely gone."</p>
+              <p>That's what aggressive, precise care produces.</p>
+              <p><strong>Dr. Douglas</strong><br>Douglas Chiropractic — Lauderhill & Miramar</p>
+            </div>
+          </div>
+
+          <div class="epanel" id="d3">
+            <div class="emeta-grid">
+              <div class="emeta-box"><div class="emeta-k">Arc</div><div class="emeta-v">Authority Demonstration</div></div>
+              <div class="emeta-box"><div class="emeta-k">Send Time</div><div class="emeta-v">48-60 hours after Email 2</div></div>
+              <div class="emeta-box"><div class="emeta-k">Preview Text</div><div class="emeta-v">"Certified in Chiropractic Neurology since 1990. Here's what that adds to your diagnosis."</div></div>
+            </div>
+            <div class="emeta-k" style="margin-bottom:8px;">Subject Lines</div>
+            <ul class="sub-list">
+              <li>"40 years in South Florida — what that history of care represents"</li>
+              <li>"Founded in 1985 — what four decades of practice builds"</li>
+              <li>"Chiropractic Neurology certification — and why it changes the diagnosis"</li>
+            </ul>
+            <div class="email-copy">
+              <p>I want to share something about the Chiropractic Neurology certification — because it changes the quality of the diagnostic work in a specific way.</p>
+              <p>Standard chiropractic training focuses on the musculoskeletal system — the spine, joints, muscles. Chiropractic Neurology adds a deep layer of neurological understanding — how the nervous system interacts with the musculoskeletal system, how neurological dysfunction contributes to pain and movement limitation, and how to treat the neurological root causes rather than just the structural symptoms.</p>
+              <p>I completed the post-doctoral program in Chiropractic Neurology from Logan Chiropractic College in 1990. It's the reason patients who've been to other chiropractors and felt partially helped — but not fully resolved — often find a different level of relief at Douglas Chiropractic.</p>
+              <p>The diagnosis is deeper. The treatment accounts for more. The results hold.</p>
+              <p>Four decades of practice, Olympic-level technique, and neurological certification — all in service of one goal: getting you pain-free and functioning at your best.</p>
+              <p><strong>Dr. Douglas</strong><br>Douglas Chiropractic — Lauderhill & Miramar</p>
+            </div>
+          </div>
+
+          <div class="epanel" id="d4">
+            <div class="emeta-grid">
+              <div class="emeta-box"><div class="emeta-k">Arc</div><div class="emeta-v">Urgency Catalyst</div></div>
+              <div class="emeta-box"><div class="emeta-k">Send Time</div><div class="emeta-v">3-4 days after Email 3</div></div>
+              <div class="emeta-box"><div class="emeta-k">Preview Text</div><div class="emeta-v">"Chronic pain isn't just uncomfortable. It's limiting things you don't fully notice anymore."</div></div>
+            </div>
+            <div class="emeta-k" style="margin-bottom:8px;">Subject Lines</div>
+            <ul class="sub-list">
+              <li>"Pain that's been managed for months — what it's actually costing you"</li>
+              <li>"The compounding cost of chronic pain that hasn't been properly addressed"</li>
+              <li>"What living with untreated pain is doing that most people don't calculate"</li>
+            </ul>
+            <div class="email-copy">
+              <p>Here's something worth thinking about if you've been managing pain for a while.</p>
+              <p>Pain changes behavior. Quietly, gradually, in ways you stop noticing.</p>
+              <p>You stop going to the gym. You sit differently. You sleep differently. You avoid activities that used to be normal. You take something for it before situations where it's likely to flare. You've adapted.</p>
+              <p>That adaptation has a cost — not just in how you feel, but in what you're not doing. The round of golf you've stopped playing. The workouts you've scaled back. The energy you're spending on management that could go somewhere else.</p>
+              <p>Properly addressed chiropractic care — the kind built on Olympic-level precision and neurological depth — doesn't just reduce pain. It resolves the root cause.</p>
+              <p>Patients consistently describe the same shift: not just less pain, but getting their life back.</p>
+              <p><strong><a href="#" style="color:var(--red)">Book your consultation here</a></strong></p>
+              <p><strong>Dr. Douglas</strong><br>Douglas Chiropractic — Lauderhill & Miramar</p>
+            </div>
+          </div>
+
+          <div class="epanel" id="d5">
+            <div class="emeta-grid">
+              <div class="emeta-box"><div class="emeta-k">Arc</div><div class="emeta-v">Final Invitation</div></div>
+              <div class="emeta-box"><div class="emeta-k">Send Time</div><div class="emeta-v">5-6 days after Email 4</div></div>
+              <div class="emeta-box"><div class="emeta-k">Preview Text</div><div class="emeta-v">"Jamaican Olympic Team chiropractor since 1996. Four decades in South Florida. Accepting new patients."</div></div>
+            </div>
+            <div class="emeta-k" style="margin-bottom:8px;">Subject Lines</div>
+            <ul class="sub-list">
+              <li>"Last email — a final invitation"</li>
+              <li>"Closing out, [First Name]"</li>
+              <li>"Final note from Dr. Douglas"</li>
+            </ul>
+            <div class="email-copy">
+              <p>Last email.</p>
+              <p>Douglas Chiropractic was built on a standard developed through four decades of practice, Olympic-level athletic care, and Chiropractic Neurology certification — brought to every patient in South Florida who wants care that actually resolves the problem, not just manages it.</p>
+              <p>Lauderhill and Miramar. Accepting new patients.</p>
+              <p><strong><a href="#" style="color:var(--red)">Book your consultation here</a></strong></p>
+              <p>If the timing isn't right, I appreciate your time.</p>
+              <p><strong>Dr. Michael Douglas</strong><br>Founder, Douglas Chiropractic — Lauderhill & Miramar, South Florida</p>
+              <p><em style="color:var(--grey-text)">P.S. — One of my Jamaican Olympic athletes described his experience at Douglas Chiropractic this way: "It's not like an office setting — it's more like a family." That's been true since 1985. Come in and see for yourself.</em></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    <div style="width:32px;height:32px;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:18px;">⚕</div>
+    <div class="footer-logo-text">Douglas <span>Chiropractic</span></div>
+  </div>
+  <div class="footer-right">Cold Traffic Funnel — God's Mind Marketing System</div>
+</footer>
+
+<script>
+function toggle(btn) {
+  const item = btn.closest('.acc-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+function swE(tab, id) {
+  const c = tab.closest('.acc-inner');
+  c.querySelectorAll('.etab').forEach(t => t.classList.remove('active'));
+  c.querySelectorAll('.epanel').forEach(p => p.classList.remove('active'));
+  tab.classList.add('active');
+  c.querySelector('#' + id).classList.add('active');
+}
+</script>
+</body>
+</html>
